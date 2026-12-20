@@ -220,7 +220,7 @@ function Symbols() {
         <div className="merry-cards">
           <article className="merry-card">
             <div className="merry-photo bell-photo">
-              <img src="https://cdn.pixabay.com/photo/2019/12/15/16/58/bells-4697562_1280.jpg" alt="Зул сарын хонх, гацуурын мөчир" loading="lazy" />
+              <img src="https://www.publicdomainpictures.net/pictures/740000/velka/christmas-bell-background-art-1760942405Nld.jpg" alt="Зул сарын хонх, гацуурын мөчир" loading="lazy" />
             </div>
             <div className="merry-card-copy">
               <h3>MERRY</h3>
