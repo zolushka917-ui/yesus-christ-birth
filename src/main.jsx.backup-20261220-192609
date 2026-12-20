@@ -1,0 +1,250 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import './style.css';
+
+
+function RibbonIllustration() {
+  return (
+    <svg className="ribbon-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff0a6"/>
+          <stop offset=".48" stopColor="#e6ae32"/>
+          <stop offset="1" stopColor="#b87916"/>
+        </linearGradient>
+      </defs>
+      <path d="M46 43 C30 17 8 17 12 38 C15 52 34 53 46 49 L37 87 L52 76 L58 91 L60 49"
+        fill="url(#goldRibbon)" stroke="#b87916" strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M54 43 C70 17 92 17 88 38 C85 52 66 53 54 49 L63 87 L48 76 L42 91 L40 49"
+        fill="url(#goldRibbon)" stroke="#b87916" strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M50 34 C39 20 26 32 39 43 C44 47 48 48 50 49 C52 48 56 47 61 43 C74 32 61 20 50 34Z"
+        fill="#f5cf62" stroke="#b87916" strokeWidth="2"/>
+      <path d="M50 34 C45 27 39 29 39 35 C39 41 47 46 50 49 C53 46 61 41 61 35 C61 29 55 27 50 34Z"
+        fill="url(#goldRibbon)"/>
+    </svg>
+  );
+}
+
+function TreeIllustration() {
+  return (
+    <svg className="tree-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 7 L29 37 H39 L20 58 H38 L15 79 H85 L62 58 H80 L61 37 H71Z"
+        fill="#176b3a" stroke="#10532d" strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M50 7 L50 79" stroke="#4b9b5c" strokeWidth="2" opacity=".65"/>
+      <path d="M43 79 H57 V94 H43Z" fill="#80512d"/>
+      <path d="M32 39 Q50 47 68 39 M24 60 Q50 69 76 60"
+        fill="none" stroke="#a7d18c" strokeWidth="2" opacity=".8"/>
+      <g fill="#ffdf70" stroke="#fff1b2" strokeWidth="1">
+        <circle cx="49" cy="25" r="3.5"/>
+        <circle cx="35" cy="47" r="3"/>
+        <circle cx="64" cy="48" r="3.5"/>
+        <circle cx="27" cy="68" r="3.5"/>
+        <circle cx="50" cy="62" r="3"/>
+        <circle cx="73" cy="69" r="3"/>
+      </g>
+      <path d="M50 1 L53 8 L61 9 L55 14 L57 22 L50 17 L43 22 L45 14 L39 9 L47 8Z"
+        fill="#f5c84c" stroke="#d49b24" strokeWidth="1"/>
+    </svg>
+  );
+}
+
+const verses = [
+  {
+    title: 'Алтан тууз',
+    icon: '🎀',
+    color: 'gold',
+    references: [
+      {
+        text: '“Саяхан мэндэлсэн иудейчүүдийн Хаан хаана байна вэ? Бид зүүнтэйд Түүний одыг хараад Түүнд мөргөхөөр ирлээ гэжээ.”',
+        ref: 'МАТАЙ 2:2'
+      },
+      {
+        text: '“Тэд хааны айлдварыг сонсоод замдаа гарав. Тэгтэл тэдний зүүнтээд харсан од тэдний өмнө явсаар Хүүхдийн байсан газар хүрээд тогтов.”',
+        ref: 'МАТАЙ 2:9'
+      }
+    ]
+  },
+  {
+    title: 'Мөнх ногоон гацуур',
+    icon: '🎄',
+    color: 'green',
+    references: [
+      {
+        text: '“Бурхан ертөнцийг үнэхээр хайрласан тул цорын ганц Хүүгээ өгсөн. Ингэснээр Хүүд итгэгч хэн ч мөхөхгүй, харин мөнх амьтай болох юм.”',
+        ref: 'ИОХАН 3:16'
+      }
+    ]
+  },
+  {
+    title: 'Чимэглэл ба бэлэг',
+    icon: '🎁',
+    color: 'red',
+    references: [
+      {
+        text: '“Учир нь нүглийн хөлс бол үхэл, харин Бурханы бэлэг бол бидний Эзэн Христ Есүс доторх мөнх амь мөн.”',
+        ref: 'РОМ 6:23'
+      }
+    ]
+  },
+  {
+    title: 'Бетлехемийн од ба гэрэл',
+    icon: '✦',
+    color: 'star',
+    references: [
+      {
+        text: '“Тэгээд Есүс тэдэнд дахин —Би бол ертөнцийн гэрэл мөн. Намайг дагадаг хүн харанхуй дотор явахгүй, харин амийн гэрэлтэй болно гэж айлдав.”',
+        ref: 'ИОХАН 8:12'
+      }
+    ]
+  },
+  {
+    title: 'Тэжээлийн тэвш',
+    icon: '🛖',
+    color: 'manger',
+    references: [
+      {
+        text: '“тэр ууган хүүгээ төрүүлж, Түүнийг даавуунд ороож тэжээлийн тэвшин дотор тавив. Учир нь дэн буудалд тэднийг хоноглуулах өрөө байсангүй.”',
+        ref: 'ЛУК 2:7'
+      }
+    ]
+  },
+  {
+    title: 'Эммануэл — Бурхан бидэнтэй хамт',
+    icon: '🤍',
+    color: 'ivory',
+    references: [
+      {
+        text: '“«Харагтун, онгон бүсгүй Хүүхэдтэй болж Хүү төрүүлнэ. Тэгээд тэд Түүнийг Иммануел (орчуулбал «Бидэнтэй хамт буй Бурхан») гэж нэрлэнэ» гэсэн юм.”',
+        ref: 'МАТАЙ 1:23'
+      }
+    ]
+  }
+];
+
+function Star() {
+  return (
+    <svg viewBox="0 0 100 100" className="hero-star" aria-hidden="true">
+      <path d="M50 0 L59 39 L100 50 L59 59 L50 100 L41 59 L0 50 L41 41 Z" />
+      <circle cx="50" cy="50" r="9" />
+    </svg>
+  );
+}
+
+function MangerIllustration() {
+  return (
+    <svg viewBox="0 0 120 90" className="manger-art" aria-label="Тэжээлийн тэвш">
+      <path d="M15 48 L105 48 L94 77 L26 77 Z" fill="#a87542" stroke="#e6bd78" strokeWidth="3" />
+      <path d="M24 54 L96 54 M30 63 L90 63" stroke="#f0d19b" strokeWidth="3" />
+      <path d="M30 77 L24 88 M90 77 L96 88" stroke="#e6bd78" strokeWidth="4" />
+      <path d="M36 43 Q60 26 84 43" fill="none" stroke="#e6bd78" strokeWidth="4" />
+      <path d="M48 35 Q60 20 72 35" fill="none" stroke="#f5dfb4" strokeWidth="3" />
+      <circle cx="60" cy="23" r="7" fill="#f5dfb4" />
+      <path d="M60 5 V12 M45 13 L50 18 M75 13 L70 18" stroke="#e9c77e" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function App() {
+  return (
+    <div className="site">
+      <header className="topbar">
+        <a className="brand" href="#home">✧ БЕТЛЕХЕМ ✧</a>
+        <nav>
+          <a href="#story">Түүх</a>
+          <a href="#symbols">Зул сарын бэлгэдэл</a>
+          <a href="#meaning">Утга учир</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="night-stars">✦　·　✧　　 ·　✦　　·　✧</div>
+          <div className="hero-content">
+            <p className="eyebrow">ГЭРЭЛ ДЭЛХИЙД ИРЛЭЭ</p>
+            <Star />
+            <h1>Аврагч мэндэллээ</h1>
+            <p className="hero-subtitle">Есүс Христийн мэндэлсний түүх</p>
+            <div className="hero-line"></div>
+            <a className="hero-link" href="#story">Түүхийг унших ↓</a>
+          </div>
+          <div className="horizon">
+            <span className="hill hill-one"></span>
+            <span className="hill hill-two"></span>
+            <div className="stable">
+              <span className="stable-roof"></span>
+              <span className="stable-body"></span>
+            </div>
+          </div>
+        </section>
+
+        <section className="intro section" id="story">
+          <p className="eyebrow">ХАЙРЫН ТҮҮХ</p>
+          <h2>Бидний төлөө ирсэн Аврагч</h2>
+          <p className="intro-text">
+            Бетлехем хотод нэгэн гайхамшигт үйл явдал болсон юм.
+            Бурхан Өөрийн Хүү Есүс Христийг дэлхийд илгээж,
+            хүн төрөлхтөнд аврал, найдвар, мөнхийн амийн замыг нээсэн билээ.
+          </p>
+        </section>
+
+        <section className="symbols section" id="symbols">
+          <p className="eyebrow">ЗУЛ САРЫН БЭЛГЭДЭЛ</p>
+          <h2>Бэлгэдэл бүрийн цаадах утга</h2>
+          <p className="section-lead">
+            Зул сарын чимэглэл, гэрэл бүр бидэнд Есүс Христийн тухай үнэнийг сануулдаг.
+          </p>
+
+          <div className="verse-grid">
+            {verses.map((item, index) => (
+              <article className={`verse-card ${item.color}`} key={item.title}>
+                <div className="card-heading">
+                  <div className="symbol-image">
+                    {item.color === 'manger'
+                      ? <MangerIllustration />
+                      : item.color === 'gold'
+                        ? <RibbonIllustration />
+                        : item.color === 'green'
+                          ? <TreeIllustration />
+                          : <span>{item.icon}</span>}
+                  </div>
+                  <div>
+                    <span className="card-number">0{index + 1}</span>
+                    <h3>{item.title}</h3>
+                  </div>
+                </div>
+                <div className="card-verses">
+                  {item.references.map((verse) => (
+                    <div className="verse" key={verse.ref}>
+                      <p>{verse.text}</p>
+                      <span>{verse.ref}</span>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="meaning section" id="meaning">
+          <div className="meaning-star">✧</div>
+          <p className="eyebrow">ЗУЛ САРЫН ЖИНХЭНЭ УТГА</p>
+          <h2>Хайр. Аврал. Найдвар.</h2>
+          <p>
+            Зул сар бол зөвхөн баяр ёслол биш.
+            Энэ бол Бурхан биднийг хайрлан, Өөрийн Хүүгээ бидний төлөө илгээсэн
+            хайрын түүх юм.
+          </p>
+          <strong>ЭММАНУЭЛ — БУРХАН БИДЭНТЭЙ ХАМТ</strong>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-star">✦</div>
+        <p>Есүс Христийн мэндэлсний баярын мэнд хүргэе</p>
+        <span>Гэрэл харанхуйд гэрэлтдэг.</span>
+      </footer>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);

@@ -1,0 +1,776 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #202b28;
+  background: #e8dfc9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --navy: #101f2b;
+  --deep: #0b1720;
+  --gold: #d8b56d;
+  --cream: #f7f3e9;
+  --green: #24483e;
+  --muted: #74766f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.site-header {
+  height: 76px;
+  padding: 0 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101e29;
+  color: #f8f1e3;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(220,185,117,.18);
+}
+.brand { font-size: 13px; letter-spacing: 2px; font-weight: 700; white-space: nowrap; }
+.brand > span { color: var(--gold); font-size: 20px; margin-right: 8px; }
+.brand small { color: #c7b58e; font-size: 9px; letter-spacing: 1px; }
+.site-header nav { display: flex; gap: 28px; }
+.site-header nav a, .header-link { color: #dedbd2; font-size: 11px; transition: color .2s; }
+.site-header nav a:hover, .header-link:hover { color: var(--gold); }
+.header-link { border: 1px solid rgba(216,181,109,.5); padding: 11px 16px; }
+.header-link span { color: var(--gold); margin-left: 8px; }
+
+.hero {
+  min-height: 690px;
+  height: min(790px, calc(100vh - 76px));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #0a1724;
+  color: #fff;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Titian%20-%20The%20Holy%20Family%20with%20a%20Shepherd%20(c.%201510,%20National%20Gallery,%20London).jpg?width=1800');
+  background-position: center 48%;
+  background-size: cover;
+  opacity: .55;
+  transform: scale(1.04);
+  animation: slowZoom 24s ease-in-out infinite alternate;
+}
+.hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6,17,27,.96) 0%, rgba(8,22,33,.78) 45%, rgba(8,22,33,.15) 100%),
+              linear-gradient(0deg, rgba(7,16,24,.72), transparent 38%);
+}
+.star-field { position: absolute; inset: 0; pointer-events: none; }
+.star-field i {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: #fff4cf; box-shadow: 0 0 10px 2px rgba(255,221,151,.6);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+.hero-content { position: relative; z-index: 2; width: min(660px, 90%); margin-left: 11%; padding: 70px 0 90px; }
+.eyebrow, .section-tag {
+  color: #c9a968; font-size: 10px; letter-spacing: 3px; font-weight: 700;
+}
+.eyebrow { display: flex; align-items: center; gap: 13px; margin-bottom: 28px; }
+.eyebrow span { width: 28px; height: 1px; background: var(--gold); }
+.hero h1, .section-heading h2, .story-copy h2, .journey-copy h3, .final-verse h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+}
+.hero h1 { font-size: clamp(65px, 8vw, 112px); line-height: .99; letter-spacing: -3px; margin: 0 0 27px; }
+.hero h1 em, .story-copy h2 em, .journey-copy h3 em, .final-verse h2 em { color: #e0bf7b; font-weight: 500; }
+.hero-intro { font-size: 17px; line-height: 1.9; color: #e1e0d9; margin: 0 0 27px; }
+.hero-verse { max-width: 440px; border-left: 2px solid var(--gold); padding: 2px 0 2px 18px; color: #e8e3d6; font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.8; }
+.hero-verse span { display: block; color: var(--gold); font: 700 9px 'DM Sans', sans-serif; letter-spacing: 2px; margin-bottom: 5px; }
+.gold-button {
+  display: inline-flex; gap: 25px; align-items: center; margin-top: 34px;
+  padding: 16px 23px; color: #17221e; background: #d9b875;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  transition: transform .25s, background .25s;
+}
+.gold-button:hover { transform: translateY(-4px); background: #f0d49a; }
+.gold-button span { font-size: 16px; }
+.hero-bottom {
+  position: absolute; z-index: 2; bottom: 25px; left: 6.5%; right: 6.5%;
+  display: flex; justify-content: space-between; color: rgba(255,255,255,.6);
+  font-size: 9px; letter-spacing: 2px;
+}
+.hero-bottom span:nth-child(2) { color: var(--gold); font-size: 18px; }
+.hero-star {
+  position: absolute; right: 19%; top: 17%; z-index: 2; color: #fff1c7;
+  font-size: 45px; text-shadow: 0 0 18px #f5ce79, 0 0 60px #e9b858;
+  animation: starGlow 3s ease-in-out infinite alternate;
+}
+
+.section-pad { padding: 110px 8%; }
+.story-section { background: #e8dfc9; }
+.story-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 9%; align-items: center; max-width: 1200px; margin: auto; }
+.story-image-wrap { position: relative; min-height: 500px; }
+.story-image-wrap > img { height: 500px; object-fit: cover; }
+.image-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(12,28,34,.86); color: white; padding: 17px 20px; font-size: 9px; letter-spacing: 2px; }
+.image-caption span { color: var(--gold); margin-right: 20px; }
+.image-stamp { position: absolute; top: 25px; right: -25px; width: 92px; height: 92px; border-radius: 50%; background: #d9b875; color: #26372e; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 23px; box-shadow: 0 10px 35px #0002; }
+.image-stamp small { font-size: 8px; letter-spacing: 2px; text-align: center; line-height: 1.5; }
+.story-copy h2 { font-size: clamp(40px, 4.6vw, 59px); line-height: 1.1; margin: 20px 0 24px; color: #23342f; }
+.story-copy h2 em, .journey-copy h3 em { color: #a77e3e; }
+.story-copy > p, .journey-copy > p { font-size: 14px; line-height: 2; color: #666b64; }
+.story-reference { margin-top: 28px; padding: 17px 20px; border-left: 2px solid #c5a15d; background: #ded1b8; display: flex; justify-content: space-between; align-items: center; }
+.story-reference span { font-size: 9px; letter-spacing: 1.5px; color: #77776d; }
+.story-reference strong { color: #94713a; font-size: 12px; }
+.text-link { display: inline-block; margin-top: 25px; font-size: 11px; font-weight: 700; color: #425c4d; border-bottom: 1px solid #b99b65; padding-bottom: 8px; }
+.text-link span { margin-left: 15px; color: #a77e3e; }
+
+.good-news { background: #152d35; color: #f8f1e4; position: relative; overflow: hidden; }
+.good-news::before { content: '✧'; position: absolute; right: 8%; top: 5%; font-size: 190px; color: rgba(216,181,109,.07); }
+.section-heading { text-align: center; max-width: 650px; margin: 0 auto 55px; }
+.section-heading h2 { font-size: clamp(38px, 4.5vw, 56px); line-height: 1.12; margin: 17px 0; color: #24372f; }
+.section-heading > p { color: #77796f; font-size: 13px; line-height: 1.9; }
+.section-heading.light h2 { color: #f8f1e4; }
+.section-heading.light > p { color: #c5cbc4; }
+.good-news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; max-width: 1100px; margin: auto; align-items: center; }
+.angel-image { height: 430px; position: relative; }
+.angel-image img { height: 100%; object-fit: cover; filter: saturate(.75); }
+.angel-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,21,28,.65), transparent 55%); }
+.angel-image-label { position: absolute; z-index: 1; bottom: 25px; left: 25px; font-size: 10px; letter-spacing: 3px; color: white; }
+.announcement { padding: 10px 0; }
+.quote-mark { font: 100px 'Playfair Display', serif; color: #d9b875; height: 70px; }
+.announcement blockquote { font: 24px/1.65 'Playfair Display', serif; color: #f4ead7; margin: 0 0 15px; }
+.verse-label { font-size: 9px; color: #d9b875; letter-spacing: 2px; }
+.announcement-divider { width: 50px; height: 1px; background: #b18e53; margin: 26px 0; }
+.announcement > p { color: #c5cbc4; font-size: 13px; line-height: 1.9; }
+.announcement .small-quote { font-size: 18px; margin: 15px 0; }
+.good-news-bottom { text-align: center; margin-top: 65px; font-size: 9px; letter-spacing: 3px; color: #c6b17e; }
+.good-news-bottom span { margin: 0 15px; }
+
+.journey { background: #eee9dc; }
+.journey-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8%; max-width: 1150px; margin: auto; align-items: center; }
+.journey-photo { position: relative; height: 500px; overflow: hidden; }
+.journey-photo img { height: 100%; object-fit: cover; transition: transform .8s; }
+.journey-photo:hover img { transform: scale(1.06); }
+.journey-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,15,26,.8), transparent 70%); }
+.journey-photo-text { position: absolute; z-index: 1; bottom: 32px; left: 32px; color: white; }
+.journey-photo-text span { display: block; color: #e3c27e; letter-spacing: 3px; font-size: 9px; margin-bottom: 13px; }
+.journey-photo-text strong { font: 34px/1.2 'Playfair Display', serif; }
+.journey-copy h3 { font-size: 43px; line-height: 1.15; margin: 17px 0; }
+.gift-list { display: grid; gap: 13px; margin-top: 27px; }
+.gift-list > div { display: flex; align-items: center; gap: 15px; padding: 12px 14px; background: rgba(255,255,255,.55); }
+.gift-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; font-size: 21px; }
+.gift-icon.gold { background: #f0dfb7; color: #a77b30; }
+.gift-icon.ivory { background: #e4e1d6; color: #8d8061; }
+.gift-icon.rose { background: #ead8d1; color: #a15d4c; }
+.gift-list strong, .gift-list small { display: block; }
+.gift-list strong { font-size: 12px; }
+.gift-list small { color: #858378; font-size: 10px; margin-top: 4px; }
+.small-note { font-size: 10px !important; color: #999184 !important; }
+
+.symbols-section { background: #142b32; color: #fff; }
+.symbols-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1250px; margin: auto; }
+.symbol-card { background: #e9dfca; color: #27372f; overflow: hidden; transition: transform .35s, box-shadow .35s; }
+.symbol-card:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(0,0,0,.25); }
+.symbol-image { height: 220px; position: relative; overflow: hidden; background: #263c3b; }
+.symbol-image img { height: 100%; object-fit: cover; transition: transform .7s; }
+.symbol-card:hover .symbol-image img { transform: scale(1.07); }
+.symbol-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,17,20,.35), transparent 60%); }
+.symbol-number { position: absolute; z-index: 1; top: 16px; left: 17px; background: #d9b875; color: #1c302a; padding: 8px 11px; font-size: 10px; font-weight: 700; }
+.symbol-body { padding: 25px 25px 28px; }
+.symbol-subtitle { font-size: 9px; letter-spacing: 1.5px; color: #a37d42; text-transform: uppercase; }
+.symbol-body h3 { font: 27px 'Playfair Display', serif; margin: 8px 0 13px; }
+.symbol-body > p { font-size: 12px; line-height: 1.85; color: #70746b; min-height: 68px; }
+.symbol-verses { border-top: 1px solid #e2dccd; margin-top: 20px; padding-top: 15px; }
+.symbol-verse + .symbol-verse { margin-top: 13px; }
+.symbol-verse strong { color: #98733d; font-size: 10px; letter-spacing: .5px; }
+.symbol-verse p { font: 12px/1.8 'Playfair Display', serif; color: #545b53; margin: 6px 0 0; }
+
+.facts-section { background: #e5dcc8; }
+.facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1120px; margin: auto; }
+.fact-card { padding: 30px; border: 1px solid #d8cbb2; background: #f0e7d5; transition: border .3s, transform .3s; }
+.fact-card:hover { border-color: #c9a968; transform: translateY(-5px); }
+.fact-top { display: flex; justify-content: space-between; align-items: center; color: #b49a69; font-size: 11px; }
+.fact-top i { font-style: normal; font-size: 27px; color: #a77e3e; }
+.fact-card h3 { font: 26px 'Playfair Display', serif; margin: 25px 0 12px; }
+.fact-card p { min-height: 88px; font-size: 12px; line-height: 1.9; color: #77786e; }
+.fact-verse { display: inline-block; margin-top: 15px; font-size: 10px; color: #a17a3c; letter-spacing: 1px; border-bottom: 1px solid #d9c49c; padding-bottom: 6px; }
+
+.meaning-section { position: relative; overflow: hidden; background: #1b3937; color: white; }
+.meaning-bg { position: absolute; inset: 0; opacity: .14; background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80') center/cover; }
+.meaning-content { position: relative; z-index: 1; }
+.meaning-values { max-width: 950px; margin: 65px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.meaning-values > div { padding: 20px; border-right: 1px solid rgba(222,197,144,.3); }
+.meaning-values > div:last-child { border: 0; }
+.meaning-values span { display: block; font-size: 38px; color: #d9b875; margin-bottom: 18px; }
+.meaning-values strong { display: block; font-size: 11px; letter-spacing: 3px; color: #e5d3a9; }
+.meaning-values small { display: block; margin-top: 12px; font-size: 11px; color: #c5d0c7; }
+
+.final-verse { text-align: center; background: #101e29; color: #f8f1e4; position: relative; overflow: hidden; }
+.final-star { font-size: 42px; color: #e1c17e; text-shadow: 0 0 25px #d5ad59; animation: starGlow 2.5s infinite alternate; margin-bottom: 20px; }
+.final-verse h2 { font-size: clamp(42px, 5.5vw, 68px); line-height: 1.15; margin: 23px 0; }
+.final-verse > p { max-width: 670px; margin: 0 auto; font: 18px/1.9 'Playfair Display', serif; color: #dedbd1; }
+.final-verse > strong { display: inline-block; margin-top: 28px; color: #d9b875; font-size: 10px; letter-spacing: 3px; }
+.final-decoration { margin-top: 35px; color: #b89759; letter-spacing: 10px; }
+
+.footer { background: #09151e; color: #d6d1c4; padding: 30px 6.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer p { font: 13px 'Playfair Display', serif; color: #aaa99f; text-align: center; }
+.back-top { color: #d9b875; font-size: 9px; letter-spacing: 1.5px; white-space: nowrap; }
+
+@keyframes twinkle { from { opacity: .2; transform: scale(.65); } to { opacity: 1; transform: scale(1.4); } }
+@keyframes starGlow { from { opacity: .65; filter: brightness(.85); transform: scale(.94); } to { opacity: 1; filter: brightness(1.3); transform: scale(1.08); } }
+@keyframes slowZoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+
+@media (max-width: 900px) {
+  .site-header { padding: 0 4%; }
+  .site-header nav { gap: 13px; }
+  .site-header nav a { font-size: 10px; }
+  .header-link { display: none; }
+  .section-pad { padding: 85px 6%; }
+  .story-grid, .journey-grid { gap: 5%; }
+  .symbols-grid { grid-template-columns: repeat(2, 1fr); }
+  .symbol-body > p { min-height: auto; }
+}
+
+@media (max-width: 640px) {
+  .site-header { height: auto; min-height: 65px; flex-wrap: wrap; padding: 15px 5%; gap: 13px; }
+  .brand { font-size: 12px; }
+  .site-header nav { width: 100%; overflow-x: auto; padding: 5px 0 3px; gap: 22px; scrollbar-width: none; }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header nav a { white-space: nowrap; font-size: 10px; }
+  .hero { min-height: 700px; height: calc(100svh - 100px); max-height: 850px; }
+  .hero-photo { background-position: 58% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(6,17,27,.9), rgba(8,22,33,.42)), linear-gradient(0deg, rgba(7,16,24,.8), transparent 70%); }
+  .hero-content { margin-left: 7%; width: 86%; padding: 50px 0 80px; }
+  .hero h1 { font-size: clamp(62px, 17vw, 85px); letter-spacing: -2px; }
+  .hero-intro { font-size: 15px; }
+  .hero-verse { font-size: 13px; }
+  .hero-star { right: 12%; top: 10%; font-size: 32px; }
+  .hero-bottom { left: 6%; right: 6%; font-size: 7px; letter-spacing: 1px; }
+  .section-pad { padding: 70px 6%; }
+  .story-grid, .good-news-grid, .journey-grid { grid-template-columns: 1fr; gap: 38px; }
+  .story-image-wrap, .story-image-wrap > img { min-height: 330px; height: 330px; }
+  .image-stamp { width: 72px; height: 72px; right: -8px; }
+  .story-copy h2 { font-size: 43px; }
+  .section-heading { margin-bottom: 38px; }
+  .section-heading h2 { font-size: 39px; }
+  .angel-image { height: 310px; }
+  .announcement blockquote { font-size: 21px; }
+  .journey-photo { height: 340px; }
+  .journey-copy h3 { font-size: 38px; }
+  .symbols-grid, .facts-grid { grid-template-columns: 1fr; }
+  .symbol-image { height: 230px; }
+  .symbol-body { padding: 23px; }
+  .fact-card p { min-height: auto; }
+  .meaning-values { grid-template-columns: 1fr; margin-top: 35px; }
+  .meaning-values > div { border-right: 0; border-bottom: 1px solid rgba(222,197,144,.3); padding: 25px 10px; }
+  .meaning-values > div:last-child { border: 0; }
+  .final-verse > p { font-size: 15px; }
+  .footer { flex-direction: column; text-align: center; padding: 30px 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Christmas Nativity image and centered hero refinements */
+.hero-content {
+  width: min(760px, 90%);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.eyebrow {
+  justify-content: center;
+}
+.hero-intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-verse {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  border-left: 0;
+  border-top: 2px solid var(--gold);
+  padding: 14px 10px 0;
+}
+.journey-grid {
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
+}
+
+
+/* Christmas gentle motion effects */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imageBreath {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+.story-image-wrap,
+.story-copy,
+.good-news-top,
+.angel-image,
+.announcement,
+.section-heading,
+.symbol-card,
+.fact-card,
+.meaning-values > div {
+  animation: riseIn .9s ease both;
+}
+
+.symbol-card:nth-child(2),
+.fact-card:nth-child(2),
+.meaning-values > div:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.symbol-card:nth-child(3),
+.fact-card:nth-child(3),
+.meaning-values > div:nth-child(3) {
+  animation-delay: .24s;
+}
+
+.symbol-card:nth-child(4) { animation-delay: .12s; }
+.symbol-card:nth-child(5) { animation-delay: .24s; }
+.symbol-card:nth-child(6) { animation-delay: .36s; }
+
+.story-image-wrap > img,
+.angel-image img {
+  transition: transform 1.1s ease, filter .8s ease;
+}
+
+.story-image-wrap:hover > img,
+.angel-image:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+
+.symbol-image img {
+  transition: transform .9s ease, filter .7s ease;
+}
+
+.symbol-card:hover .symbol-image img {
+  transform: scale(1.09);
+  filter: brightness(1.08);
+}
+
+.hero-star,
+.final-star {
+  transform-origin: center;
+  animation: starGlow 2.7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-image-wrap,
+  .story-copy,
+  .good-news-top,
+  .angel-image,
+  .announcement,
+  .section-heading,
+  .symbol-card,
+  .fact-card,
+  .meaning-values > div {
+    animation: none !important;
+  }
+}
+
+
+/* Алтан туузны зургийг жижиг, бүтнээр нь харуулах */
+.symbol-card:first-child .symbol-image img {
+  object-fit: contain;
+  padding: 24px;
+  background: #f3ead8;
+}
+
+/* Бетлехемийн одны зургийн дээд хэсгийг илүү харуулах */
+.symbol-card:nth-child(4) .symbol-image img {
+  object-position: 50% 12%;
+}
+
+/* Бүх нүүр хуудсаар зөөлөн анивчих одод */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle, rgba(255,239,190,.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(239,205,130,.8) 0 1.2px, transparent 2px);
+  background-size: 137px 151px, 193px 177px, 229px 211px;
+  background-position: 12px 25px, 70px 90px, 110px 40px;
+  opacity: .45;
+  animation: starsTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,224,155,.9) 0 1px, transparent 1.8px);
+  background-size: 211px 193px, 167px 223px;
+  background-position: 45px 80px, 100px 20px;
+  opacity: .25;
+  animation: starsTwinkle 5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes starsTwinkle {
+  0% { opacity: .12; }
+  50% { opacity: .55; }
+  100% { opacity: .22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+
+/* Merry Christmas утгын шинэ хэсэг */
+.merry-section {
+  background: #e8dfc9;
+  color: #283b31;
+  position: relative;
+  overflow: hidden;
+}
+.merry-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.merry-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 42px;
+}
+.merry-card {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 34px;
+  border: 1px solid rgba(160, 126, 68, .35);
+  border-radius: 18px;
+  background: #f5efe2;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(48, 55, 40, .07);
+}
+.merry-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  border: 1px solid #b99a5d;
+  border-radius: 50%;
+  color: #a17d3e;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+.merry-card h3 {
+  margin: 0 0 8px;
+  color: #9b773e;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: 3px;
+}
+.merry-card em {
+  display: block;
+  margin-bottom: 20px;
+  color: #687365;
+  font-size: 14px;
+}
+.merry-card p {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #465044;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.merry-meaning {
+  max-width: 850px;
+  margin: 30px auto 0;
+  padding: 30px 24px;
+  border: 1px solid rgba(185, 154, 93, .55);
+  border-radius: 16px;
+  background: #34483b;
+  color: #fff7e8;
+  text-align: center;
+}
+.merry-meaning > span {
+  color: #e4c98d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.merry-meaning p {
+  margin: 16px auto 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 3vw, 25px);
+  line-height: 1.7;
+}
+.merry-meaning div {
+  font-size: 23px;
+}
+@media (max-width: 650px) {
+  .merry-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .merry-card {
+    padding: 30px 22px;
+  }
+  .merry-meaning {
+    padding: 25px 18px;
+  }
+}
+
+/* MERRY CHRISTMAS — Symbols хэсгийн доторх хоёр зурагт карт */
+.merry-inline {
+  max-width: 1080px;
+  margin: 38px auto 52px;
+  position: relative;
+}
+.merry-inline .merry-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+.merry-inline .merry-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(180, 145, 82, .42);
+  border-radius: 18px;
+  background: #f5efe2;
+  box-shadow: 0 12px 30px rgba(30, 45, 34, .12);
+}
+.merry-photo {
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+  background: #e8dfc9;
+}
+.merry-photo::after {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: #f8e5a6;
+  font-size: 19px;
+  text-shadow: 0 0 12px #fff2b7;
+  pointer-events: none;
+}
+.merry-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.merry-photo:first-child img {
+  object-fit: contain;
+  padding: 12px;
+}
+.nativity-photo img {
+  object-position: center 42%;
+}
+.merry-sparkle {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  color: #fff0b0;
+  font-size: 25px;
+  text-shadow: 0 0 12px #fff;
+}
+.merry-card-copy {
+  padding: 25px 28px 30px;
+  text-align: center;
+}
+.merry-card-copy h3 {
+  margin: 0 0 8px;
+  color: #9b773e;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: 3px;
+}
+.merry-card-copy em {
+  display: block;
+  margin-bottom: 16px;
+  color: #687365;
+  font-size: 14px;
+}
+.merry-card-copy p {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #465044;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.merry-inline .merry-meaning {
+  margin-top: 24px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: #263d32;
+  color: #f7edcf;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(30, 45, 34, .12);
+}
+.merry-inline .merry-meaning span {
+  color: #dfc27e;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+.merry-inline .merry-meaning p {
+  margin: 14px auto;
+  max-width: 760px;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.5vw, 22px);
+  line-height: 1.7;
+}
+.merry-inline .merry-meaning div {
+  font-size: 22px;
+}
+
+@media (max-width: 650px) {
+  .merry-inline .merry-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .merry-photo {
+    height: 220px;
+  }
+  .merry-card-copy {
+    padding: 22px 20px 25px;
+  }
+  .merry-inline .merry-meaning {
+    padding: 24px 18px;
+  }
+}
+
+/* MERRY CHRISTMAS гарчиг */
+.merry-intro-title {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  color: #b18b4c;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+/* MERRY — хонхны зураг */
+.merry-photo.bell-photo img {
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+}
+
+/* CHRISTMAS — тэвшний зурагт зөөлөн баярын гэрэл */
+.merry-photo.nativity-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255,226,143,.75) 0 2px, transparent 5px),
+    radial-gradient(circle at 32% 10%, rgba(255,244,190,.7) 0 2px, transparent 6px),
+    radial-gradient(circle at 72% 13%, rgba(255,220,130,.75) 0 2px, transparent 6px),
+    radial-gradient(circle at 90% 25%, rgba(255,242,180,.7) 0 2px, transparent 6px),
+    linear-gradient(180deg, rgba(29,48,37,.16), transparent 35%);
+}
+.merry-photo.nativity-photo::after {
+  z-index: 2;
+  color: #ffe6a1;
+  text-shadow: 0 0 10px #ffe6a1, 0 0 20px #fff;
+}
+
+@media (max-width: 650px) {
+  .merry-intro-title {
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Зул сарын баярын тусгай фон */
+.merry-celebration {
+  position: relative;
+  isolation: isolate;
+  max-width: 1160px;
+  margin: 0 auto 64px;
+  padding: 46px 34px 38px;
+  overflow: hidden;
+  border: 1px solid rgba(222, 190, 119, .48);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 220, 145, .18), transparent 24%),
+    radial-gradient(circle at 92% 85%, rgba(185, 91, 83, .22), transparent 28%),
+    linear-gradient(135deg, #173a30 0%, #244b3b 48%, #512b32 100%);
+  box-shadow: 0 18px 42px rgba(25, 39, 30, .2);
+}
+
+.merry-celebration::before {
+  content: "✦     ✧       ✦          ✧       ✦";
+  position: absolute;
+  inset: 15px 20px auto;
+  color: rgba(255, 226, 159, .55);
+  font-size: 17px;
+  letter-spacing: 18px;
+  text-align: center;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.merry-celebration .merry-intro-title {
+  color: #f3d99d;
+  text-shadow: 0 2px 16px rgba(255, 218, 145, .2);
+}
+
+.merry-section-tag {
+  margin: 0 auto 30px;
+  color: #f1d9a5;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.merry-celebration .merry-inline {
+  margin: 0 auto;
+}
+
+@media (max-width: 650px) {
+  .merry-celebration {
+    margin: 0 -12px 48px;
+    padding: 38px 16px 24px;
+    border-radius: 18px;
+  }
+  .merry-section-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
