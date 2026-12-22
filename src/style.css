@@ -840,3 +840,106 @@ body::after {
     padding: 10px 12px;
   }
 }
+
+/* ===== CHRISTMAS PREMIUM: BURGUNDY & GOLD ===== */
+
+/* Нэг төрлийн фонт */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body, button, input, textarea, select,
+*, *::before, *::after {
+  font-family: 'Noto Sans', sans-serif !important;
+}
+
+/* Үндсэн өнгө */
+:root {
+  --burgundy: #57252d;
+  --deep-burgundy: #351a20;
+  --gold: #d9b96e;
+  --light-gold: #f0dca9;
+  --cream: #f7eedc;
+  --cream-dark: #eadcc3;
+}
+
+/* Хөнгөн дэвсгэртэй хэсгүүд */
+body,
+.story-section,
+.journey,
+.facts-section {
+  background-color: var(--cream) !important;
+  color: var(--deep-burgundy);
+}
+
+/* Гүн улаан хүрэн хэсгүүд */
+header,
+.header,
+.good-news,
+.symbols-section,
+.meaning-section,
+.final-verse,
+.footer {
+  background-color: var(--burgundy) !important;
+}
+
+/* Харанхуй хэсгийн бичвэр */
+.good-news,
+.symbols-section,
+.meaning-section,
+.final-verse,
+.footer {
+  color: var(--cream) !important;
+}
+
+/* Картууд */
+.symbol-card,
+.fact-card,
+.merry-card {
+  background-color: var(--cream) !important;
+  color: var(--deep-burgundy) !important;
+}
+
+/* Алтан шаргал гарчиг, чимэглэл */
+h1, h2, h3,
+.section-tag,
+.symbol-subtitle,
+.brand span,
+.back-top {
+  color: var(--gold);
+}
+
+/* Товчнууд */
+.gold-button,
+.music-player-controls button {
+  background: var(--gold) !important;
+  color: var(--deep-burgundy) !important;
+  border-color: var(--gold) !important;
+}
+
+/* MERRY CHRISTMAS хэсэг */
+.merry-celebration {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(217,185,110,.18), transparent 30%),
+    linear-gradient(135deg, #57252d, #351a20 100%) !important;
+  border-color: rgba(217,185,110,.55) !important;
+}
+
+/* Хөгжим тоглуулагч */
+.music-player {
+  background: linear-gradient(135deg, #57252d, #351a20) !important;
+  border-color: var(--gold) !important;
+}
+
+/* Зөөлөн хүрээ, сүүдэр */
+.symbol-card,
+.fact-card,
+.merry-card {
+  border: 1px solid rgba(180, 145, 82, .35);
+}
+
+/* Утасны дэлгэц */
+@media (max-width: 650px) {
+  body {
+    background-color: var(--cream) !important;
+  }
+}
+
