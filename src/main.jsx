@@ -6,7 +6,7 @@ const symbols = [
     number: '01',
     title: 'Алтан тууз',
     subtitle: 'Хаанд өргөх хүндэтгэл',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20Bow.png?width=1200',
+    image: '/images/christmas-gifts-new.jpg',
     verses: [
       ['Матай 2:2', 'Саяхан мэндэлсэн иудейчүүдийн Хаан хаана байна вэ? Бид зүүнтэйд Түүний одыг хараад Түүнд мөргөхөөр ирлээ гэжээ.'],
       ['Матай 2:9', 'Тэд хааны айлдварыг сонсоод замдаа гарав. Тэгтэл тэдний зүүнтээд харсан од тэдний өмнө явсаар Хүүхдийн байсан газар хүрээд тогтов.']
@@ -17,7 +17,7 @@ const symbols = [
     number: '02',
     title: 'Мөнх ногоон гацуур',
     subtitle: 'Мөнхийн амийн найдвар',
-    image: 'https://images.unsplash.com/photo-1545608444-f045a6db6133?auto=format&fit=crop&w=900&q=85',
+    image: '/images/evergreen-new.jpg',
     verses: [
       ['Иохан 3:16', 'Бурхан ертөнцийг үнэхээр хайрласан тул цорын ганц Хүүгээ өгсөн. Ингэснээр Хүүд итгэгч хэн ч мөхөхгүй, харин мөнх амьтай болох юм.']
     ],
@@ -27,7 +27,7 @@ const symbols = [
     number: '03',
     title: 'Чимэглэл ба бэлэг',
     subtitle: 'Бурханы үнэт бэлэг',
-    image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85',
+    image: '/images/gifts-decorations-final.png',
     verses: [
       ['Ром 6:23', 'Учир нь нүглийн хөлс бол үхэл, харин Бурханы бэлэг бол бидний Эзэн Христ Есүс доторх мөнх амь мөн.']
     ],
@@ -37,7 +37,7 @@ const symbols = [
     number: '04',
     title: 'Бетлехемийн од ба гэрэл',
     subtitle: 'Харанхуйг гэрэлтүүлэх Аврагч',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg?width=1600',
+    image: '/images/bethlehem-star-new.jpg',
     verses: [
       ['Иохан 8:12', 'Тэгээд Есүс тэдэнд дахин —Би бол ертөнцийн гэрэл мөн. Намайг дагадаг хүн харанхуй дотор явахгүй, харин амийн гэрэлтэй болно гэж айлдав.']
     ],
@@ -47,7 +47,7 @@ const symbols = [
     number: '05',
     title: 'Малын хашаа ба тэвш',
     subtitle: 'Даруу байдлын гайхамшиг',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Nativity%20scene%20in%20a%20stable%201.jpg?width=1400',
+    image: '/images/nativity-manger.jpg',
     verses: [
       ['Лук 2:7', 'тэр ууган хүүгээ төрүүлж, Түүнийг даавуунд ороож тэжээлийн тэвшин дотор тавив. Учир нь дэн буудалд тэднийг хоноглуулах өрөө байсангүй.']
     ],
@@ -57,7 +57,7 @@ const symbols = [
     number: '06',
     title: 'Эммануэл',
     subtitle: 'Бурхан бидэнтэй хамт',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg',
+    image: '/images/emmanuel-shepherds.jpg',
     verses: [
       ['Матай 1:23', '«Харагтун, онгон бүсгүй Хүүхэдтэй болж Хүү төрүүлнэ. Тэгээд тэд Түүнийг Иммануел (орчуулбал «Бидэнтэй хамт буй Бурхан») гэж нэрлэнэ» гэсэн юм.']
     ],
@@ -128,7 +128,9 @@ function Hero() {
         <p className="hero-intro">Харанхуй ертөнцөд гэрэл ирлээ.<br />Бурхан бидэнтэй хамт байхаар ирлээ.</p>
         <div className="hero-verse">
           <span>ЛУК 2:11</span>
-          “Өнөөдөр Давидын хотод та нарын төлөө Аврагч мэндэллээ. Тэр бол Эзэн Христ мөн.”
+          <p>“Өнөөдөр Давидын хотод та нарын төлөө<br />
+          Аврагч мэндэллээ.<br />
+          Тэр бол Эзэн Христ мөн.”</p>
         </div>
         <a className="gold-button" href="#story">ТҮҮХИЙГ УНШИХ <span>↓</span></a>
       </div>
@@ -158,7 +160,7 @@ function Story() {
       <div className="story-grid">
         <div className="story-image-wrap">
           <img
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Francia%2C_The_Nativity_of_Christ.jpg?width=1600"
+            src="https://images.squarespace-cdn.com/content/v1/5b1fd749710699df3be94962/1575479277267-L5CATVENZ1JJDYD23BP9/mary-jospeh-jesus-real.jpg"
             alt="Мариа, Иосеф хоёр Есүс Хүүхдийг тэвшинд хэвтэж байгааг харж буй нь"
           />
           <div className="image-caption"><span>01 / 05</span> БЕТЛЕХЕМД БОЛСОН ГАЙХАМШИГ</div>
@@ -190,7 +192,7 @@ function GoodNews() {
       </div>
       <div className="good-news-grid">
         <div className="angel-image">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Los%20%C3%A1ngeles%20anunciando%20a%20los%20pastores%20el%20Nacimiento%20de%20Jes%C3%BAs.jpg?width=1400" alt="Тэнгэр элч хоньчдод Есүсийн мэндэлснийг зарлаж буй нь" />
+          <img src="https://www.dashhouse.com/content/images/size/w960/2025/05/angels-shepherds.jpg" alt="Тэнгэр элч хоньчдод Есүсийн мэндэлснийг зарлаж буй нь" />
           <div className="angel-image-label">ТЭНГЭРИЙН ГЭРЭЛ</div>
         </div>
         <div className="announcement">
@@ -220,7 +222,7 @@ function Symbols() {
         <div className="merry-cards">
           <article className="merry-card">
             <div className="merry-photo bell-photo">
-              <img src="https://www.publicdomainpictures.net/pictures/740000/velka/christmas-bell-background-art-1760942405Nld.jpg" alt="Зул сарын хонх, гацуурын мөчир" loading="lazy" />
+              <img src="https://news.liverpool.ac.uk/wp-content/uploads/2023/12/Christmas-tree-lights.jpg" alt="Зул сарын хонх, гацуурын мөчир" loading="lazy" />
             </div>
             <div className="merry-card-copy">
               <h3>MERRY</h3>

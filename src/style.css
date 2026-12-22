@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
@@ -55,7 +55,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .hero-photo {
   position: absolute; inset: 0;
-  background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Titian%20-%20The%20Holy%20Family%20with%20a%20Shepherd%20(c.%201510,%20National%20Gallery,%20London).jpg?width=1800');
+  background-image: url('https://www.mercyhome.org/wp-content/uploads/2020/12/NEW-Featured-Image-Size-4-1030x579.png');
   background-position: center 48%;
   background-size: cover;
   opacity: .55;
@@ -391,8 +391,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Алтан туузны зургийг жижиг, бүтнээр нь харуулах */
 .symbol-card:first-child .symbol-image img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  padding: 24px;
+  padding: 0;
   background: #f3ead8;
 }
 
@@ -843,14 +845,6 @@ body::after {
 
 /* ===== CHRISTMAS PREMIUM: BURGUNDY & GOLD ===== */
 
-/* Нэг төрлийн фонт */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
-
-html, body, button, input, textarea, select,
-*, *::before, *::after {
-  font-family: 'Noto Sans', sans-serif !important;
-}
-
 /* Үндсэн өнгө */
 :root {
   --burgundy: #57252d;
@@ -943,3 +937,584 @@ h1, h2, h3,
   }
 }
 
+
+
+/* ===== ELEGANT CHRISTMAS TYPOGRAPHY ===== */
+
+/* Үндсэн бичвэр */
+html, body, button, input, textarea, select {
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Сонгодог, дэгжин гарчгууд */
+h1, h2, h3,
+.hero h1,
+.section-heading h2,
+.story-copy h2,
+.journey-copy h3,
+.final-verse h2,
+.merry-intro-title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700;
+}
+
+/* Ишлэлийн гол текст */
+.announcement blockquote {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Хоёр дахь ишлэл */
+.announcement .small-quote {
+  font-size: 23px;
+  line-height: 1.65;
+}
+
+/* Ишлэлийн толгой */
+.verse-label {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #e3c27e;
+}
+
+/* Ишлэлийн тайлбар */
+.announcement > p {
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* Үндсэн хэсгүүдийн бичвэр */
+.story-copy > p,
+.journey-copy > p,
+.section-heading > p {
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* Бэлгэдлийн карт */
+.symbol-body > p,
+.fact-card p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.symbol-verse p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.symbol-verse strong,
+.fact-verse {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Эцсийн Библийн ишлэл */
+.final-verse > p {
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+@media (max-width: 650px) {
+  body {
+    font-size: 15px;
+  }
+
+  .announcement blockquote {
+    font-size: 25px;
+  }
+
+  .announcement .small-quote {
+    font-size: 21px;
+  }
+
+  .verse-label {
+    font-size: 12px;
+  }
+
+  .announcement > p,
+  .story-copy > p,
+  .journey-copy > p,
+  .section-heading > p {
+    font-size: 15px;
+  }
+
+  .symbol-body > p,
+  .fact-card p,
+  .symbol-verse p {
+    font-size: 14px;
+  }
+
+  .final-verse > p {
+    font-size: 17px;
+  }
+}
+
+/* Нүүр хуудасны гол эшлэлийг томруулах */
+.hero-verse {
+  font-size: 19px !important;
+  line-height: 1.9 !important;
+  max-width: 680px;
+  margin-top: 30px;
+}
+
+.hero-verse span {
+  display: block;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px;
+  color: #e3c27e !important;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 650px) {
+  .hero-verse {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+
+  .hero-verse span {
+    font-size: 14px !important;
+  }
+}
+
+/* ГОЛ БЕТЛЕХЕМ ОД – ИЛҮҮ ХҮЧТЭЙ ГЭРЭЛ */
+.hero-star {
+  font-size: 62px;
+  color: #fff9df;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #ffe9a3,
+    0 0 45px #ffd36b,
+    0 0 85px #f5b83d,
+    0 0 125px rgba(255, 190, 65, .9);
+  filter: drop-shadow(0 0 18px rgba(255, 218, 130, .95));
+  animation: mainStarShine 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes mainStarShine {
+  from {
+    opacity: .82;
+    transform: scale(.94) rotate(0deg);
+    filter: drop-shadow(0 0 12px rgba(255, 218, 130, .8));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.16) rotate(8deg);
+    filter: drop-shadow(0 0 35px rgba(255, 225, 150, 1));
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-star {
+    font-size: 46px;
+  }
+}
+
+/* Бетлехемийн одны зураг илүү тод харагдах */
+.hero-photo {
+  opacity: 1 !important;
+}
+
+/* БЕТЛЕХЕМ ОД – МАШ ТОД ГЭРЭЛ */
+.hero-star {
+  z-index: 5;
+  font-size: 78px !important;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 15px #ffffff,
+    0 0 30px #fff9d6,
+    0 0 55px #ffe28a,
+    0 0 100px #ffd15c,
+    0 0 150px #ffbd38 !important;
+  filter: brightness(1.8) drop-shadow(0 0 35px #ffe7a3);
+  animation: bethlehemSuperGlow 1.8s ease-in-out infinite alternate !important;
+}
+
+@keyframes bethlehemSuperGlow {
+  from {
+    opacity: .9;
+    transform: scale(.95);
+    filter: brightness(1.4) drop-shadow(0 0 20px #ffe7a3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+    filter: brightness(2.2) drop-shadow(0 0 65px #fff1b8);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-star { font-size: 58px !important; }
+}
+
+/* ЗУРГАН ДЭЭРХ ОЛОН ЦАЦРАГТ БЕТЛЕХЕМИЙН ОД */
+.hero-photo {
+  opacity: 1 !important;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6,17,27,.94) 0%,
+      rgba(8,22,33,.72) 35%,
+      rgba(8,22,33,.18) 53%,
+      rgba(8,22,33,0) 70%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7,16,24,.55),
+      transparent 38%
+    ) !important;
+}
+
+/* Одны төв хэсэгт цагаан, цэнхэр туяа нэмэх */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 190px 190px at 60.2% 24.2%,
+    rgba(255,255,255,.30) 0%,
+    rgba(190,230,255,.19) 8%,
+    rgba(120,195,255,.10) 22%,
+    transparent 70%
+  );
+  animation: bethlehemSkyGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes bethlehemSkyGlow {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+/* Доод хэсгийн ✦ тэмдгийг бүдгэрүүлэх */
+.hero-bottom span:nth-child(2) {
+  opacity: .35;
+  color: #d8b56d;
+  text-shadow: none;
+}
+
+/* ✦ тэмдэг – Бетлехемийн одноос илт бүдэг */
+.hero-star {
+  opacity: .18 !important;
+  color: #d8b56d !important;
+  font-size: 32px !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* ===== HERO TEXT: ELEGANT NATIVITY TYPOGRAPHY ===== */
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: min(620px, 88%);
+  margin-left: 9%;
+}
+
+.hero .eyebrow {
+  color: #e8c982;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  text-shadow: 0 1px 12px rgba(0,0,0,.5);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(76px, 8vw, 108px);
+  font-weight: 600;
+  line-height: .91;
+  letter-spacing: -2px;
+  color: #fffaf0;
+  margin: 0 0 30px;
+  text-shadow: 0 4px 28px rgba(0,0,0,.38);
+}
+
+.hero h1 em {
+  display: inline-block;
+  color: #e8c982 !important;
+  font-weight: 600;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.hero-intro {
+  max-width: 460px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: .2px;
+  color: #f1eee8;
+  margin: 0 0 26px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+}
+
+.hero-verse {
+  max-width: 490px;
+  padding: 15px 22px 15px 23px;
+  border-left: 2px solid #d8b56d;
+  background: rgba(7,18,29,.38);
+  backdrop-filter: blur(3px);
+  color: #fffaf0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px !important;
+  line-height: 1.65 !important;
+  margin-top: 8px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.12);
+}
+
+.hero-verse span {
+  display: block;
+  color: #e8c982 !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.hero-verse p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: #fffaf0;
+}
+
+.hero .gold-button {
+  margin-top: 29px;
+  padding: 15px 23px;
+  background: #d8b56d;
+  color: #17222b;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 650px) {
+  .hero-content {
+    width: 88%;
+    margin-left: 7%;
+    padding: 45px 0 75px;
+  }
+
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(65px, 17vw, 82px);
+    line-height: .95;
+    letter-spacing: -1px;
+    margin-bottom: 23px;
+  }
+
+  .hero-intro {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 21px;
+  }
+
+  .hero-verse {
+    padding: 12px 15px;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+  }
+
+  .hero-verse span {
+    font-size: 9px !important;
+  }
+
+  .hero .gold-button {
+    margin-top: 23px;
+  }
+}
+
+/* Лук 2:11 эшлэлийн дэвсгэрийг бичвэрт тааруулж багасгах */
+.hero-verse {
+  width: fit-content;
+  max-width: 420px;
+  padding: 9px 15px 10px 17px;
+  margin-top: 8px;
+  font-size: 19px !important;
+  line-height: 1.55 !important;
+}
+
+.hero-verse span {
+  margin-bottom: 4px;
+}
+
+.hero-verse p {
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .hero-verse {
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: 17px !important;
+  }
+}
+
+/* Хөгжим тоглуулагчийг бага зэрэг авсаархан болгох */
+.music-player {
+  width: 235px;
+  padding: 10px 12px;
+  right: 18px;
+  bottom: 18px;
+}
+.music-player-info,
+.music-player-controls {
+  gap: 9px;
+}
+.music-player-info {
+  margin-bottom: 8px;
+}
+.music-note {
+  font-size: 24px;
+}
+.music-player-controls button {
+  width: 31px;
+  height: 31px;
+}
+@media (max-width: 600px) {
+  .music-player {
+    width: 205px;
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 10px;
+  }
+}
+
+/* Алтан туузны зургийг хүрээн дотор томруулах */
+.symbol-card:first-child .symbol-image img {
+  transform: scale(1.3);
+  object-fit: contain;
+}
+
+.symbol-card:first-child:hover .symbol-image img {
+  transform: scale(1.38);
+}
+
+/* Алтан туузны зураг — өргөн, том харагдац */
+.symbol-card:first-child .symbol-image {
+  height: 280px !important;
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.symbol-card:first-child .symbol-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.symbol-card:first-child:hover .symbol-image img {
+  transform: scale(1.04) !important;
+}
+
+.symbol-card:first-child .symbol-image img {
+  width: 90% !important;
+  margin: 0 auto;
+}
+
+.symbol-card:first-child .symbol-image {
+  height: 250px !important;
+}
+.symbol-card:first-child .symbol-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+}
+
+.symbol-card:first-child .symbol-image {
+  height: 230px !important;
+}
+
+.symbol-card:first-child .symbol-image {
+  height: 210px !important;
+}
+
+.symbol-card:first-child .symbol-image {
+  height: 215px !important;
+}
+
+.symbol-card:first-child .symbol-image {
+  height: 218px !important;
+}
+
+/* Компакт хөгжмийн тоглуулагч */
+.music-player {
+  width: 210px !important;
+  padding: 8px 10px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  border-radius: 12px !important;
+}
+
+.music-player-info {
+  gap: 7px !important;
+  margin-bottom: 6px !important;
+}
+
+.music-note {
+  font-size: 21px !important;
+}
+
+.music-player-info strong {
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+}
+
+.music-player-info small {
+  font-size: 9px !important;
+  margin-top: 2px !important;
+}
+
+.music-player-controls {
+  gap: 7px !important;
+}
+
+.music-player-controls button {
+  width: 27px !important;
+  height: 27px !important;
+  font-size: 12px !important;
+}
+
+@media (max-width: 600px) {
+  .music-player {
+    width: 190px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+}
