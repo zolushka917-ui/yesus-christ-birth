@@ -346,6 +346,75 @@ function Footer() {
   );
 }
 
+
+function MusicPlayer() {
+  const [playing, setPlaying] = React.useState(false);
+  const [volume, setVolume] = React.useState(0.7);
+  const audioRef = React.useRef(null);
+
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setPlaying(true);
+      } catch (error) {
+        console.error("Хөгжим тоглуулахад алдаа гарлаа:", error);
+      }
+    } else {
+      audio.pause();
+      setPlaying(false);
+    }
+  }
+
+  function changeVolume(value) {
+    const next = Number(value);
+    setVolume(next);
+    if (audioRef.current) audioRef.current.volume = next;
+  }
+
+  return (
+    <div className="music-player">
+      <audio
+        ref={audioRef}
+        src="/o-holy-night.mp3"
+        loop
+        preload="metadata"
+        onPause={() => setPlaying(false)}
+        onPlay={() => setPlaying(true)}
+      />
+      <div className="music-player-info">
+        <span className="music-note">♫</span>
+        <div>
+          <strong>O HOLY NIGHT</strong>
+          <small>Mariah Carey</small>
+        </div>
+      </div>
+      <div className="music-player-controls">
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={playing ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"}
+        >
+          {playing ? "Ⅱ" : "▶"}
+        </button>
+        <span>♪</span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value={volume}
+          onChange={(e) => changeVolume(e.target.value)}
+          aria-label="Дууны түвшин"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -359,7 +428,7 @@ export default function App() {
         <Meaning />
         <FinalVerse />
       </main>
-      <Footer />
+      <Footer />\n      <MusicPlayer />
     </>
   );
 }

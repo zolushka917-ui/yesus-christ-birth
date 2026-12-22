@@ -774,3 +774,69 @@ body::after {
     letter-spacing: 2px;
   }
 }
+
+/* Christmas music player */
+.music-player {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  width: 265px;
+  padding: 13px 16px;
+  border: 1px solid rgba(218, 185, 117, .65);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #183a30, #382a2b);
+  color: #f8edcf;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+.music-player-info,
+.music-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.music-player-info {
+  margin-bottom: 10px;
+}
+.music-note {
+  font-size: 28px;
+  color: #e8ca83;
+}
+.music-player-info strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+.music-player-info small {
+  display: block;
+  margin-top: 3px;
+  color: #d9c9a7;
+  font-size: 11px;
+}
+.music-player-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d9bd7c;
+  border-radius: 50%;
+  background: #e5c985;
+  color: #243a30;
+  cursor: pointer;
+  font-size: 15px;
+}
+.music-player-controls span {
+  color: #e5c985;
+}
+.music-player-controls input {
+  width: 100%;
+  accent-color: #e5c985;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .music-player {
+    right: 12px;
+    bottom: 12px;
+    width: 225px;
+    padding: 10px 12px;
+  }
+}
